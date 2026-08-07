@@ -1,0 +1,10 @@
+const router = require('express').Router();
+const { authenticate, requireAdmin } = require('../middleware/auth.middleware');
+const ctrl = require('../controllers/booking.controller');
+router.post('/', authenticate, ctrl.create);
+router.get('/my', authenticate, ctrl.getMyBookings);
+router.get('/availability', ctrl.getAvailability);
+router.put('/:id/cancel', authenticate, ctrl.cancel);
+router.get('/', authenticate, requireAdmin, ctrl.getAllAdmin);
+router.put('/:id/status', authenticate, requireAdmin, ctrl.updateStatus);
+module.exports = router;
